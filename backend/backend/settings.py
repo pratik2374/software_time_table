@@ -10,7 +10,11 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +24,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-q*dla62a7m7r)*m0hzb!zznuc6y=#5n%n#p5baq4wl(4w%(4vi'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-q*dla62a7m7r)*m0hzb!zznuc6y=#5n%n#p5baq4wl(4w%(4vi')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
 
 
 # Application definition
@@ -119,10 +123,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # CORS Settings
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = os.environ.get('CORS_ALLOW_ALL_ORIGINS', 'True') == 'True'
 
 # MongoDB Configuration
-MONGO_URI = 'mongodb+srv://pratik:abcd1234@cluster0.kbcpwer.mongodb.net/?appName=Cluster0'
-MONGO_DB_NAME = 'attendance_db'
+MONGO_URI = os.environ.get('MONGO_URI', 'mongodb+srv://pratik:abcd1234@cluster0.kbcpwer.mongodb.net/?appName=Cluster0')
+MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', 'attendance_db')
